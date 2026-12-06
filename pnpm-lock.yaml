@@ -77,13 +77,13 @@ importers:
         version: 7.0.4
       '@langchain/community':
         specifier: ^0.2.17
-        version: 0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0(@aws-sdk/client-sso-oidc@3.637.0(@aws-sdk/client-sts@3.637.0))(@aws-sdk/client-sts@3.637.0))(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0)
+        version: 0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0)
       '@langchain/core':
         specifier: ^0.2.14
-        version: 0.2.20(3xfnnxzednpykrgwp5gmdpqkqe)
+        version: 0.2.20(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(openai@4.54.0(encoding@0.1.13))
       '@langchain/openai':
         specifier: ^0.2.5
-        version: 0.2.5(vs6bw76wpaqruaajtdvp7p6zua)
+        version: 0.2.5(encoding@0.1.13)(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))
       '@pinecone-database/pinecone':
         specifier: ^3.0.2
         version: 3.0.2
@@ -181,6 +181,64 @@ importers:
       zod:
         specifier: ^3.23.8
         version: 3.23.8
+
+  apps/editor:
+    dependencies:
+      '@cxai/ata':
+        specifier: ^0.0.0
+        version: 0.0.0(typescript@5.5.4)
+      '@valtown/codemirror-codeium':
+        specifier: ^1.1.1
+        version: 1.1.1(@codemirror/autocomplete@6.20.4)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)
+      typescript:
+        specifier: ^5.2.2
+        version: 5.5.4
+      yjs:
+        specifier: ^13.6.10
+        version: 13.6.18
+    devDependencies:
+      '@codemirror/autocomplete':
+        specifier: ^6
+        version: 6.20.4
+      '@codemirror/lang-javascript':
+        specifier: ^6
+        version: 6.2.5
+      '@codemirror/lint':
+        specifier: ^6
+        version: 6.9.8
+      '@codemirror/state':
+        specifier: ^6.5.0
+        version: 6.7.6
+      '@codemirror/view':
+        specifier: ^6
+        version: 6.44.2
+      '@hocuspocus/provider':
+        specifier: ^2.9.0
+        version: 2.15.3(y-protocols@1.0.7(yjs@13.6.18))(yjs@13.6.18)
+      '@typescript/vfs':
+        specifier: ^1.5.0
+        version: 1.6.6(typescript@5.5.4)
+      '@valtown/codemirror-ts':
+        specifier: 3.0.0-9
+        version: 3.0.0-9(@codemirror/autocomplete@6.20.4)(@codemirror/lint@6.9.8)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)
+      codemirror:
+        specifier: ^6
+        version: 6.0.2
+      comlink:
+        specifier: ^4.4.1
+        version: 4.4.2
+      vite:
+        specifier: ^5.0.0
+        version: 5.3.5(@types/node@22.1.0)
+      vite-plugin-comlink:
+        specifier: ^5.1.0
+        version: 5.3.0(comlink@4.4.2)(vite@5.3.5(@types/node@22.1.0))
+      y-codemirror.next:
+        specifier: ^0.3.2
+        version: 0.3.6(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)(yjs@13.6.18)
+      y-protocols:
+        specifier: ^1.0.6
+        version: 1.0.7(yjs@13.6.18)
 
   libs/sap-ai-token:
     dependencies:
@@ -1266,9 +1324,55 @@ packages:
     resolution: {integrity: sha512-YTnYtra7W9e6/oAZEHj0bJehPRUlLH9/fbpT5LfB0NhQXyALCRkRs3zH9v07IYhkgpqX6Z78FnuccZr/l4Fs4Q==}
     engines: {node: '>=6.9.0'}
 
+  '@bufbuild/protobuf@1.10.1':
+    resolution: {integrity: sha512-wJ8ReQbHxsAfXhrf9ixl0aYbZorRuOWpBNzm8pL8ftmSxQx/wnJD5Eg861NwJU/czy2VXFIebCeZnZrI9rktIQ==}
+
+  '@codemirror/autocomplete@6.20.4':
+    resolution: {integrity: sha512-yF8RhOf2SXlg00+qtupzLhrglcas61boqaONiNcbPIebHCpJocpqTBA6dyrtUrQO47hqyTdeob/3XnYilT7TaQ==}
+
+  '@codemirror/commands@6.11.2':
+    resolution: {integrity: sha512-NbH6Q9lmcXvf9s5/mMJIwL2Hjl2NEdsN/dDlezGnaFOQgNZ59dT7ndKUf21/PIjJacD/Ti2Ifi4TsBkO6WHvsg==}
+
+  '@codemirror/lang-javascript@6.2.5':
+    resolution: {integrity: sha512-zD4e5mS+50htS7F+TYjBPsiIFGanfVqg4HyUz6WNFikgOPf2BgKlx+TQedI1w6n/IqRBVBbBWmGFdLB/7uxO4A==}
+
+  '@codemirror/language@6.13.1':
+    resolution: {integrity: sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==}
+
+  '@codemirror/lint@6.9.8':
+    resolution: {integrity: sha512-qNvtcE73xUto/D1RvtgSRI4A1Hg8ekxlvtZpjHpdpisLBnhyu82EUEJMEgaxkjuQCA8vqnrylENWKOsEDCOHcw==}
+
+  '@codemirror/search@6.7.3':
+    resolution: {integrity: sha512-pD3bONMUhzkg4+cTpk3mkh3UAveJbZ5fhqPlRhYsP7mgBPEGhyy+8aUvy7Nggsc8MlZMkS1SKGzC7iFGh4YkUw==}
+
+  '@codemirror/state@6.7.6':
+    resolution: {integrity: sha512-kAz+AncRtKuIknedxT1bq4XwXv4UowhbkHU1myPrtVb/jZtImWuV5BXzv5vK6i3kYACsdiZiQKFQQ5Mq7elW8w==}
+
+  '@codemirror/streamparser@6.0.0':
+    resolution: {integrity: sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==}
+
+  '@codemirror/view@6.44.2':
+    resolution: {integrity: sha512-7yxTh7+iCbxIV9QCJAVlkYjWV/TCHD0zmLIaIR3NOb47YpCWwVUuFUnHwkRC3z+8cXNgeJzrCy4QtlR3fVt5kg==}
+
+  '@connectrpc/connect-web@1.7.0':
+    resolution: {integrity: sha512-qyP0YOnUPRWwCc/VfsoydMJvkb7EyUPr2q9sHgBuJzbADjiqck1gKH5V5ZPzPhTLBvmz5UvG+wiZ5sMRQHU1MQ==}
+    peerDependencies:
+      '@bufbuild/protobuf': ^1.10.0
+      '@connectrpc/connect': 1.7.0
+
+  '@connectrpc/connect@1.7.0':
+    resolution: {integrity: sha512-iNKdJRi69YP3mq6AePRT8F/HrxWCewrhxnLMNm0vpqXAR8biwzRtO6Hjx80C6UvtKJ5sFmffQT7I4Baecz389w==}
+    peerDependencies:
+      '@bufbuild/protobuf': ^1.10.0
+
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
+
+  '@cxai/ata@0.0.0':
+    resolution: {integrity: sha512-2UrRTlSXeXDqsFdZZctEVyqvCRCNcfRc4GB9HfqqMWHgCHOcSOPQP2rmCyhiZR3SmyhuGMhIjfHJF2xwv6UQmQ==}
+    peerDependencies:
+      typescript: '>=4.4.4'
 
   '@emnapi/core@1.2.0':
     resolution: {integrity: sha512-E7Vgw78I93we4ZWdYCb4DGAwRROGkMIXk7/y87UmANR+J6qsWusmC3gLt0H+O0KOt5e6O38U8oJamgbudrES/w==}
@@ -1586,6 +1690,15 @@ packages:
   '@fastify/static@7.0.4':
     resolution: {integrity: sha512-p2uKtaf8BMOZWLs6wu+Ihg7bWNBdjNgCwDza4MJtTqg+5ovKmcbgbR9Xs5/smZ1YISfzKOCNYmZV8LaCj+eJ1Q==}
 
+  '@hocuspocus/common@2.15.3':
+    resolution: {integrity: sha512-Rzh1HF0a2o/tf90A3w2XNdXd9Ym3aQzMDfD3lAUONCX9B9QOdqdyiORrj6M25QEaJrEIbXFy8LtAFcL0wRdWzA==}
+
+  '@hocuspocus/provider@2.15.3':
+    resolution: {integrity: sha512-oadN05m+KL4ylNKVo5YspNG4MXkT2Y+FUFzrgigpQeTjQibkPUwCNmUnkUxMgrGRgxb+O0lJCfirFIJMxedctA==}
+    peerDependencies:
+      y-protocols: ^1.0.6
+      yjs: ^13.6.8
+
   '@isaacs/cliui@8.0.2':
     resolution: {integrity: sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==}
     engines: {node: '>=12'}
@@ -1618,6 +1731,7 @@ packages:
   '@langchain/community@0.2.23':
     resolution: {integrity: sha512-p1n/zZ1F+O5l51RzeoUeJyhpzq6Wp11tkqKOj8oThKOQJgLhO7q6iFIvmKThzL7mZCNNuPM5r1OPnU4wO6iF/A==}
     engines: {node: '>=18'}
+    deprecated: This package has been deprecated. See https://github.com/langchain-ai/langchainjs-community/issues/61 for more info
     peerDependencies:
       '@aws-crypto/sha256-js': ^5.0.0
       '@aws-sdk/client-bedrock-agent-runtime': ^3.583.0
@@ -1996,9 +2110,27 @@ packages:
     resolution: {integrity: sha512-cXWgKE3sdWLSqAa8ykbCcUsUF1Kyr5J3HOWYGuobhPEycXW4WI++d5DhzdpL238mzoEXTi90VqfSCra37l5YqA==}
     engines: {node: '>=18'}
 
+  '@lezer/common@1.5.7':
+    resolution: {integrity: sha512-3+3PN+M/3xSjrlQz8/wBPOl+JYGJ+G37ZszHfnhphFwj41qPUPxsz4WEic3ZyVpL23rX1qefaGqz0lA7jGUqwg==}
+
+  '@lezer/highlight@1.2.5':
+    resolution: {integrity: sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==}
+
+  '@lezer/javascript@1.5.7':
+    resolution: {integrity: sha512-o3Rn+TzKuN25sdILOZFXi8hz4K/ed4OK0I+QrAi7Zzn3tXRBZmfsQrZpLX47ZYK/rZU8Vu4jLkz4SOSYRzBfjw==}
+
+  '@lezer/lr@1.4.13':
+    resolution: {integrity: sha512-Ez6qF9rXdnR/7hTcA6kHq1uTcPV+17hyUFjiHBVYNi0a81TgbkC0SwiNvxcuUMkvX7phuhTHo+QAXh9L2kjGdg==}
+
+  '@lifeomic/attempt@3.1.0':
+    resolution: {integrity: sha512-QZqem4QuAnAyzfz+Gj5/+SLxqwCAw2qmt7732ZXodr6VDWGeYLG6w1i/vYLa55JQM9wRuBKLmXmiZ2P0LtE5rw==}
+
   '@lukeed/ms@2.0.2':
     resolution: {integrity: sha512-9I2Zn6+NJLfaGoz9jN3lpwDgAYvfGeNYdbAIjJOqzs4Tpc+VU3Jqq4IofSUBKajiDS8k9fZIg18/z13mpk1bsA==}
     engines: {node: '>=8'}
+
+  '@marijn/find-cluster-break@1.0.4':
+    resolution: {integrity: sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==}
 
   '@mozilla/readability@0.5.0':
     resolution: {integrity: sha512-Z+CZ3QaosfFaTqvhQsIktyGrjFjSC0Fa4EMph4mqKnWhmyoGICsV/8QK+8HpXut6zV7zwfWwqDmEjtk1Qf6EgQ==}
@@ -2581,11 +2713,31 @@ packages:
   '@types/yauzl@2.10.3':
     resolution: {integrity: sha512-oJoftv0LSuaDZE3Le4DbKX+KS9G36NzOeSap90UIK0yMA/NhKJhqlSGtNDORNRaIbQfzjXDrQa0ytJ6mNRGz/Q==}
 
+  '@typescript/vfs@1.6.6':
+    resolution: {integrity: sha512-gXw0+tpchiQUjTcbnNIPnyLFIhbwJ7M1VaxLQ1vXhjQxtTBK3sdDLY1ih0jxCu1I5K3V0dDxq8CkVZtIMspC3A==}
+    peerDependencies:
+      typescript: '*'
+
   '@uppercod/exp-route@1.4.2':
     resolution: {integrity: sha512-rRljihqBd3fBdWSKi4F+ev7OVJfjQyXSfwAxtjaA6PUcpBPbT0GjlJrXKa3wcFAMqE5brAjW0rMxTpXwbKv0pQ==}
 
   '@uppercod/match-media@1.1.1':
     resolution: {integrity: sha512-ITGhdyxadb1ypwow3TkXGdF6vWAmRZWxxfUysZz2kvsGjgaCNSuJzbfLTeWEC+BeL651U18RwZlgpX93ZCRTFg==}
+
+  '@valtown/codemirror-codeium@1.1.1':
+    resolution: {integrity: sha512-J/LcCiHAhqcqTFjxAFYtUIxSPXY1cdhANsJ8HWqb4wIRengcigBC0r8psZOaVdFHrky4p56q+sJL1Wnsd0Xsug==}
+    peerDependencies:
+      '@codemirror/autocomplete': ^6
+      '@codemirror/state': ^6
+      '@codemirror/view': ^6
+
+  '@valtown/codemirror-ts@3.0.0-9':
+    resolution: {integrity: sha512-f1KYcV1ULKgldUpeIjJcoVTn2Ko/wtEex28gce0b8IVTDwvOJ03gM2SKINh36NlHq3ibUvkzMtCcJ5yav41PqA==}
+    peerDependencies:
+      '@codemirror/autocomplete': ^6
+      '@codemirror/lint': ^6
+      '@codemirror/state': ^6
+      '@codemirror/view': ^6
 
   '@vue/compiler-core@3.4.35':
     resolution: {integrity: sha512-gKp0zGoLnMYtw4uS/SJRRO7rsVggLjvot3mcctlMXunYNsX+aRJDqqw/lV5/gHK91nvaAAlWFgdVl020AW1Prg==}
@@ -2865,6 +3017,7 @@ packages:
   basic-ftp@5.0.5:
     resolution: {integrity: sha512-4Bcg1P8xhUuqcii/S0Z9wiHIrQVPMermM1any+MX5GeGD7faD3/msQUDGLol9wOcz4/jbg/WJnGqoJF6LiBdtg==}
     engines: {node: '>=10.0.0'}
+    deprecated: Security vulnerability fixed in 5.2.1, please upgrade
 
   binary-extensions@2.3.0:
     resolution: {integrity: sha512-Ceh+7ox5qe7LJuLHoY0feh3pHuUDHAcRUeyL2VYghZwfpkNIy/+8Ocg0a3UuSoYzavmylwuLWQOf3hl0jjMMIw==}
@@ -2981,6 +3134,9 @@ packages:
   code-red@1.0.4:
     resolution: {integrity: sha512-7qJWqItLA8/VPVlKJlFXU+NBlo/qyfs39aJcuMT/2ere32ZqvF5OSxgdM5xOfJJ7O429gg2HM47y8v9P+9wrNw==}
 
+  codemirror@6.0.2:
+    resolution: {integrity: sha512-VhydHotNW5w1UGK0Qj96BwSk/Zqbp9WbnyK2W/eVMv4QyF41INRGpjUhFJY7/uDNuudSc33a/PKr4iDqRduvHw==}
+
   color-convert@1.9.3:
     resolution: {integrity: sha512-QfAUtd+vFdAtFQcC8CCyYt1fYWxSqAiK2cSD6zDB8N3cpsEBAvRxp9zOGg6G/SHHJYAT88/az/IuDGALsNVbGg==}
 
@@ -3004,6 +3160,9 @@ packages:
   combined-stream@1.0.8:
     resolution: {integrity: sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==}
     engines: {node: '>= 0.8'}
+
+  comlink@4.4.2:
+    resolution: {integrity: sha512-OxGdvBmJuNKSCMO4NTl1L47VRp6xn2wG4F/2hYzB6tiCb709otOxtEYCSvK80PtjODfXXZu8ds+Nw5kVCjqd2g==}
 
   commander@10.0.1:
     resolution: {integrity: sha512-y4Mg2tXshplEbSGzx7amzPwKKOCGuoSRP/CjEdwwk0FOGlUbq6lKuoyDZTNZkmxHdJtp54hdfY/JUrdL7Xfdug==}
@@ -3056,6 +3215,9 @@ packages:
   create-require@1.1.1:
     resolution: {integrity: sha512-dcKFX3jn0MpIaXjisoRvexIJVEKzaq7z2rZKxf+MSr9TkdmHmsU4m2lcLojrj/FHl8mk5VxMmYA+ftRkP/3oKQ==}
 
+  crelt@1.0.7:
+    resolution: {integrity: sha512-aK6BbWfhf4U/wCcLHKPJl/xa6VkVstRaPywWtMKGwuOLc/wZTyQYuoxgvZnNsBvv7Kg3YTBQYYBCggcviQczuA==}
+
   cross-spawn@7.0.3:
     resolution: {integrity: sha512-iRDPJKUPVEND7dHPO8rkbOnPpyDygcDFtWjpeWNCgy8WP2rXcxXL8TskReQl6OrB2G7+UJrags1q15Fudc7G6w==}
     engines: {node: '>= 8'}
@@ -3081,6 +3243,15 @@ packages:
 
   debug@4.3.6:
     resolution: {integrity: sha512-O/09Bd4Z1fBrU4VzkhFqVgpPzaGbw6Sm9FEkBT1A/YBXQFGuuSxa1dN2nxgxS34JmKXqYx8CZAwEVoJFImUXIg==}
+    engines: {node: '>=6.0'}
+    peerDependencies:
+      supports-color: '*'
+    peerDependenciesMeta:
+      supports-color:
+        optional: true
+
+  debug@4.4.3:
+    resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
     engines: {node: '>=6.0'}
     peerDependencies:
       supports-color: '*'
@@ -3401,6 +3572,7 @@ packages:
 
   formidable@2.1.2:
     resolution: {integrity: sha512-CM3GuJ57US06mlpQ47YcunuUZ9jpm8Vx+P2CGt2j7HpgkKZO/DJYQ0Bobim8G6PFQmK5lOqOOdUXboU+h73A4g==}
+    deprecated: 'ACTION REQUIRED: SWITCH TO v3 - v1 and v2 are VULNERABLE! v1 is DEPRECATED FOR OVER 2 YEARS! Use formidable@latest or try formidable-mini for fresh projects'
 
   forwarded@0.2.0:
     resolution: {integrity: sha512-buRG0fpBtRHSTCOASe6hD258tEubFoRLb4ZNA6NxMVHNw2gOcwHo9wyablzMzOA5z9xA9L1KNjk/Nt6MT9aYow==}
@@ -3463,6 +3635,7 @@ packages:
 
   glob@10.4.5:
     resolution: {integrity: sha512-7Bv8RF0k6xjo7d4A/PxYLbUCfb6c+Vpd2/mB2yRDlew7Jb5hEXiCD9ibfO7wpk8i4sevK6DFny9h7EYbM3/sHg==}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
     hasBin: true
 
   globals@11.12.0:
@@ -4008,6 +4181,9 @@ packages:
   magic-string@0.30.11:
     resolution: {integrity: sha512-+Wri9p0QHMy+545hKww7YAu5NyzF8iomPL/RQazugQ9+Ez4Ic3mERMd8ZTX5rfK944j+560ZJi8iAwgak1Ac7A==}
 
+  magic-string@0.30.17:
+    resolution: {integrity: sha512-sNPKHvyjVf7gyjwS4xGTaW/mCnF8wnjtifKBEhxfZ7E/S8tQ0rssrwGNn6q8JH/ohItJfSQp9mBtQYuTlH5QnA==}
+
   make-error@1.3.6:
     resolution: {integrity: sha512-s8UhlNe7vPKomQhC1qFelMokr/Sc3AgNbso3n74mVPA5LTZwkB9NlXf4XPamLxJE8h0gh73rM94xvwRT2CVInw==}
 
@@ -4142,6 +4318,7 @@ packages:
   node-domexception@1.0.0:
     resolution: {integrity: sha512-/jKZoMpw0F8GRwl4/eLROPA3cfcXtLApP0QzLmUT/HuPCZWyB7IY9ZrMeKw2O/nFIqPQB3PVM9aYm0F312AXDQ==}
     engines: {node: '>=10.5.0'}
+    deprecated: Use your platform's native DOMException instead
 
   node-fetch@2.7.0:
     resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
@@ -4452,6 +4629,7 @@ packages:
   puppeteer@22.15.0:
     resolution: {integrity: sha512-XjCY1SiSEi1T7iSYuxS82ft85kwDJUS7wj1Z0eGVXKdtr5g4xnVcbjwxhq5xBnpK/E7x1VZZoJDxpjAOasHT4Q==}
     engines: {node: '>=18'}
+    deprecated: < 24.15.0 is no longer supported
     hasBin: true
 
   qs@6.13.0:
@@ -4667,9 +4845,14 @@ packages:
     resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
     engines: {node: '>=0.10.0'}
 
+  source-map@0.7.6:
+    resolution: {integrity: sha512-i5uvt8C3ikiWeNZSVZNWcfZPItFQOsYTUAOkcUPGd8DqDy1uOUikjt5dG+uRlwyvR108Fb9DOd4GvXfT0N2/uQ==}
+    engines: {node: '>= 12'}
+
   source-map@0.8.0-beta.0:
     resolution: {integrity: sha512-2ymg6oRBpebeZi9UUNsgQ89bhx01TcTkmNTGnNO88imTmbSgy4nfujrgVEFKWpMTEGA11EDkTt7mqObTPdigIA==}
     engines: {node: '>= 8'}
+    deprecated: The work that was done in this beta branch won't be included in future versions
 
   split2@4.2.0:
     resolution: {integrity: sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==}
@@ -4732,6 +4915,9 @@ packages:
     engines: {node: '>=4'}
     hasBin: true
 
+  style-mod@4.1.5:
+    resolution: {integrity: sha512-WQ2llCZa9sZSkJA+aOwpg5DkfbAXFKGh//t3MRTBeruFiSBC+GXUmbBzrw3bXyboCWAbtCW9InDfBsXrRD/rAg==}
+
   sucrase@3.35.0:
     resolution: {integrity: sha512-8EbVDiu9iN/nESwxeSxDKe0dunta1GOlHufmSSXxMD2z2/tMZpDMpvXQGsc+ajGo8y2uYUmixaSRUc/QPoQ0GA==}
     engines: {node: '>=16 || 14 >=14.17'}
@@ -4740,7 +4926,7 @@ packages:
   superagent@7.1.6:
     resolution: {integrity: sha512-gZkVCQR1gy/oUXr+kxJMLDjla434KmSOKbx5iGD30Ql+AkJQ/YlPKECJy2nhqOsHLjGHzoDTXNSjhnvWhzKk7g==}
     engines: {node: '>=6.4.0 <13 || >=14'}
-    deprecated: Please upgrade to v9.0.0+ as we have fixed a public vulnerability with formidable dependency. Note that v9.0.0+ requires Node.js v14.18.0+. See https://github.com/ladjs/superagent/pull/1800 for insight. This project is supported and maintained by the team at Forward Email @ https://forwardemail.net
+    deprecated: Please upgrade to superagent v10.2.2+, see release notes at https://github.com/forwardemail/superagent/releases/tag/v10.2.2 - maintenance is supported by Forward Email @ https://forwardemail.net
 
   supports-color@5.5.0:
     resolution: {integrity: sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==}
@@ -4968,10 +5154,12 @@ packages:
 
   uuid@10.0.0:
     resolution: {integrity: sha512-8XkAphELsDnEGrDxUOHB3RGvXz6TeuYSGEZBOjtTtPm2lwhGBjLgOzLHB63IUWfBpNucQjND6d3AOudO+H3RWQ==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   uuid@9.0.1:
     resolution: {integrity: sha512-b+1eJOlsR9K8HJpow9Ok3fiWOWSIcIzXodvv0rQjVoOVNpWMpxf1wZNpt4y9h10odCNrqnYp1OBzRktckBe3sA==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   v8-compile-cache-lib@3.0.1:
@@ -4980,6 +5168,12 @@ packages:
   validate-npm-package-name@5.0.1:
     resolution: {integrity: sha512-OljLrQ9SQdOUqTaQxqL5dEfZWrXExyyWsozYlAWFawPVNuD83igl7uJD2RTkNMbniIYgt8l81eCJGIdQF7avLQ==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
+
+  vite-plugin-comlink@5.3.0:
+    resolution: {integrity: sha512-grCxBC8JaCYIHPIvrM5c8Hq+XjFs3nhwSDc0SLpgY3D2LtE5j0wIZTF8zMWMzwMcrFPXWSejZI6MF6yvP/Iq9g==}
+    peerDependencies:
+      comlink: ^4.3.1
+      vite: '>=2.9.6'
 
   vite@5.3.5:
     resolution: {integrity: sha512-MdjglKR6AQXQb9JGiS7Rc2wC6uMjcm7Go/NHNO63EwiJXfuk9PgqiP/n5IDJCziMkfw9n4Ubp7lttNwz+8ZVKA==}
@@ -5017,6 +5211,9 @@ packages:
       typescript:
         optional: true
 
+  w3c-keyname@2.2.8:
+    resolution: {integrity: sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==}
+
   w3c-xmlserializer@5.0.0:
     resolution: {integrity: sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==}
     engines: {node: '>=18'}
@@ -5041,6 +5238,7 @@ packages:
   whatwg-encoding@3.1.1:
     resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
     engines: {node: '>=18'}
+    deprecated: Use @exodus/bytes instead for a more spec-conformant and faster implementation
 
   whatwg-mimetype@4.0.0:
     resolution: {integrity: sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==}
@@ -5100,6 +5298,19 @@ packages:
   xtend@4.0.2:
     resolution: {integrity: sha512-LKYU1iAXJXUgAXn9URjiu+MWhyUXHsvfp7mcuYm9dSUKK0/CjtrUwFAxD82/mCWbtLsGjFIad0wIsod4zrTAEQ==}
     engines: {node: '>=0.4'}
+
+  y-codemirror.next@0.3.6:
+    resolution: {integrity: sha512-GnmVXhTe+UtoFbbaSdwhq6gdAQZdIY9az0Xj6HR2J4PO6Yw4w3xaaSssU+6T72WhXAI0wf9FbuY2s0Ms+WrexA==}
+    peerDependencies:
+      '@codemirror/state': ^6.0.0
+      '@codemirror/view': ^6.0.0
+      yjs: ^13.5.6
+
+  y-protocols@1.0.7:
+    resolution: {integrity: sha512-YSVsLoXxO67J6eE/nV4AtFtT3QEotZf5sK5BHxFBXso7VDUT3Tx07IfA6hsu5Q5OmBdMkQVmFZ9QOA7fikWvnw==}
+    engines: {node: '>=16.0.0', npm: '>=8.0.0'}
+    peerDependencies:
+      yjs: ^13.0.0
 
   y18n@5.0.8:
     resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
@@ -6760,9 +6971,83 @@ snapshots:
       '@babel/helper-validator-identifier': 7.24.7
       to-fast-properties: 2.0.0
 
+  '@bufbuild/protobuf@1.10.1': {}
+
+  '@codemirror/autocomplete@6.20.4':
+    dependencies:
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
+      '@lezer/common': 1.5.7
+
+  '@codemirror/commands@6.11.2':
+    dependencies:
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
+      '@lezer/common': 1.5.7
+
+  '@codemirror/lang-javascript@6.2.5':
+    dependencies:
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/language': 6.13.1
+      '@codemirror/lint': 6.9.8
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
+      '@lezer/common': 1.5.7
+      '@lezer/javascript': 1.5.7
+
+  '@codemirror/language@6.13.1':
+    dependencies:
+      '@codemirror/state': 6.7.6
+      '@codemirror/streamparser': 6.0.0
+      '@codemirror/view': 6.44.2
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.13
+      style-mod: 4.1.5
+
+  '@codemirror/lint@6.9.8':
+    dependencies:
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
+      crelt: 1.0.7
+
+  '@codemirror/search@6.7.3':
+    dependencies:
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
+      crelt: 1.0.7
+
+  '@codemirror/state@6.7.6':
+    dependencies:
+      '@marijn/find-cluster-break': 1.0.4
+
+  '@codemirror/streamparser@6.0.0': {}
+
+  '@codemirror/view@6.44.2':
+    dependencies:
+      '@codemirror/state': 6.7.6
+      crelt: 1.0.7
+      style-mod: 4.1.5
+      w3c-keyname: 2.2.8
+
+  '@connectrpc/connect-web@1.7.0(@bufbuild/protobuf@1.10.1)(@connectrpc/connect@1.7.0(@bufbuild/protobuf@1.10.1))':
+    dependencies:
+      '@bufbuild/protobuf': 1.10.1
+      '@connectrpc/connect': 1.7.0(@bufbuild/protobuf@1.10.1)
+
+  '@connectrpc/connect@1.7.0(@bufbuild/protobuf@1.10.1)':
+    dependencies:
+      '@bufbuild/protobuf': 1.10.1
+
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
+
+  '@cxai/ata@0.0.0(typescript@5.5.4)':
+    dependencies:
+      typescript: 5.5.4
 
   '@emnapi/core@1.2.0':
     dependencies:
@@ -6958,6 +7243,22 @@ snapshots:
       fastq: 1.17.1
       glob: 10.4.5
 
+  '@hocuspocus/common@2.15.3':
+    dependencies:
+      lib0: 0.2.97
+
+  '@hocuspocus/provider@2.15.3(y-protocols@1.0.7(yjs@13.6.18))(yjs@13.6.18)':
+    dependencies:
+      '@hocuspocus/common': 2.15.3
+      '@lifeomic/attempt': 3.1.0
+      lib0: 0.2.97
+      ws: 8.18.0
+      y-protocols: 1.0.7(yjs@13.6.18)
+      yjs: 13.6.18
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
   '@isaacs/cliui@8.0.2':
     dependencies:
       string-width: 5.1.2
@@ -6993,16 +7294,16 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.0
 
-  '@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0(@aws-sdk/client-sso-oidc@3.637.0(@aws-sdk/client-sts@3.637.0))(@aws-sdk/client-sts@3.637.0))(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0)':
+  '@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0)':
     dependencies:
-      '@langchain/core': 0.2.20(3xfnnxzednpykrgwp5gmdpqkqe)
-      '@langchain/openai': 0.2.5(vs6bw76wpaqruaajtdvp7p6zua)
+      '@langchain/core': 0.2.20(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(openai@4.54.0(encoding@0.1.13))
+      '@langchain/openai': 0.2.5(encoding@0.1.13)(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))
       binary-extensions: 2.3.0
       expr-eval: 2.0.2
       flat: 5.0.2
       js-yaml: 4.1.0
-      langchain: 0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0(@aws-sdk/client-sso-oidc@3.637.0(@aws-sdk/client-sts@3.637.0))(@aws-sdk/client-sts@3.637.0))(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0(@aws-sdk/client-sso-oidc@3.637.0(@aws-sdk/client-sts@3.637.0))(@aws-sdk/client-sts@3.637.0))(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0)
-      langsmith: 0.1.41(aaa2sofwc7lrdo3wstu3wiwp64)
+      langchain: 0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0)
+      langsmith: 0.1.41(snzn24ipgymie5dpokskezhnem)
       uuid: 10.0.0
       zod: 3.23.8
       zod-to-json-schema: 3.23.2(zod@3.23.8)
@@ -7040,13 +7341,13 @@ snapshots:
       - peggy
       - pyodide
 
-  '@langchain/core@0.2.20(3xfnnxzednpykrgwp5gmdpqkqe)':
+  '@langchain/core@0.2.20(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(openai@4.54.0(encoding@0.1.13))':
     dependencies:
       ansi-styles: 5.2.0
       camelcase: 6.3.0
       decamelize: 1.2.0
       js-tiktoken: 1.0.12
-      langsmith: 0.1.41(aaa2sofwc7lrdo3wstu3wiwp64)
+      langsmith: 0.1.41(snzn24ipgymie5dpokskezhnem)
       mustache: 4.2.0
       p-queue: 6.6.2
       p-retry: 4.6.2
@@ -7057,9 +7358,9 @@ snapshots:
       - langchain
       - openai
 
-  '@langchain/openai@0.2.5(vs6bw76wpaqruaajtdvp7p6zua)':
+  '@langchain/openai@0.2.5(encoding@0.1.13)(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))':
     dependencies:
-      '@langchain/core': 0.2.20(3xfnnxzednpykrgwp5gmdpqkqe)
+      '@langchain/core': 0.2.20(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(openai@4.54.0(encoding@0.1.13))
       js-tiktoken: 1.0.12
       openai: 4.54.0(encoding@0.1.13)
       zod: 3.23.8
@@ -7068,15 +7369,35 @@ snapshots:
       - encoding
       - langchain
 
-  '@langchain/textsplitters@0.0.3(3xfnnxzednpykrgwp5gmdpqkqe)':
+  '@langchain/textsplitters@0.0.3(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(openai@4.54.0(encoding@0.1.13))':
     dependencies:
-      '@langchain/core': 0.2.20(3xfnnxzednpykrgwp5gmdpqkqe)
+      '@langchain/core': 0.2.20(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(openai@4.54.0(encoding@0.1.13))
       js-tiktoken: 1.0.12
     transitivePeerDependencies:
       - langchain
       - openai
 
+  '@lezer/common@1.5.7': {}
+
+  '@lezer/highlight@1.2.5':
+    dependencies:
+      '@lezer/common': 1.5.7
+
+  '@lezer/javascript@1.5.7':
+    dependencies:
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.13
+
+  '@lezer/lr@1.4.13':
+    dependencies:
+      '@lezer/common': 1.5.7
+
+  '@lifeomic/attempt@3.1.0': {}
+
   '@lukeed/ms@2.0.2': {}
+
+  '@marijn/find-cluster-break@1.0.4': {}
 
   '@mozilla/readability@0.5.0':
     optional: true
@@ -7854,9 +8175,32 @@ snapshots:
       '@types/node': 22.1.0
     optional: true
 
+  '@typescript/vfs@1.6.6(typescript@5.5.4)':
+    dependencies:
+      debug: 4.4.3
+      typescript: 5.5.4
+    transitivePeerDependencies:
+      - supports-color
+
   '@uppercod/exp-route@1.4.2': {}
 
   '@uppercod/match-media@1.1.1': {}
+
+  '@valtown/codemirror-codeium@1.1.1(@codemirror/autocomplete@6.20.4)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)':
+    dependencies:
+      '@bufbuild/protobuf': 1.10.1
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
+      '@connectrpc/connect': 1.7.0(@bufbuild/protobuf@1.10.1)
+      '@connectrpc/connect-web': 1.7.0(@bufbuild/protobuf@1.10.1)(@connectrpc/connect@1.7.0(@bufbuild/protobuf@1.10.1))
+
+  '@valtown/codemirror-ts@3.0.0-9(@codemirror/autocomplete@6.20.4)(@codemirror/lint@6.9.8)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)':
+    dependencies:
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/lint': 6.9.8
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
 
   '@vue/compiler-core@3.4.35':
     dependencies:
@@ -8303,6 +8647,16 @@ snapshots:
       estree-walker: 3.0.3
       periscopic: 3.1.0
 
+  codemirror@6.0.2:
+    dependencies:
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/commands': 6.11.2
+      '@codemirror/language': 6.13.1
+      '@codemirror/lint': 6.9.8
+      '@codemirror/search': 6.7.3
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
+
   color-convert@1.9.3:
     dependencies:
       color-name: 1.1.3
@@ -8325,6 +8679,8 @@ snapshots:
   combined-stream@1.0.8:
     dependencies:
       delayed-stream: 1.0.0
+
+  comlink@4.4.2: {}
 
   commander@10.0.1: {}
 
@@ -8370,6 +8726,8 @@ snapshots:
 
   create-require@1.1.1: {}
 
+  crelt@1.0.7: {}
+
   cross-spawn@7.0.3:
     dependencies:
       path-key: 3.1.1
@@ -8400,6 +8758,10 @@ snapshots:
   debug@4.3.6:
     dependencies:
       ms: 2.1.2
+
+  debug@4.4.3:
+    dependencies:
+      ms: 2.1.3
 
   decamelize@1.2.0: {}
 
@@ -9148,17 +9510,17 @@ snapshots:
 
   ky@1.7.1: {}
 
-  langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0(@aws-sdk/client-sso-oidc@3.637.0(@aws-sdk/client-sts@3.637.0))(@aws-sdk/client-sts@3.637.0))(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0(@aws-sdk/client-sso-oidc@3.637.0(@aws-sdk/client-sts@3.637.0))(@aws-sdk/client-sts@3.637.0))(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0):
+  langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0):
     dependencies:
-      '@langchain/core': 0.2.20(3xfnnxzednpykrgwp5gmdpqkqe)
-      '@langchain/openai': 0.2.5(vs6bw76wpaqruaajtdvp7p6zua)
-      '@langchain/textsplitters': 0.0.3(3xfnnxzednpykrgwp5gmdpqkqe)
+      '@langchain/core': 0.2.20(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(openai@4.54.0(encoding@0.1.13))
+      '@langchain/openai': 0.2.5(encoding@0.1.13)(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))
+      '@langchain/textsplitters': 0.0.3(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(openai@4.54.0(encoding@0.1.13))
       binary-extensions: 2.3.0
       js-tiktoken: 1.0.12
       js-yaml: 4.1.0
       jsonpointer: 5.0.1
       langchainhub: 0.0.11
-      langsmith: 0.1.41(aaa2sofwc7lrdo3wstu3wiwp64)
+      langsmith: 0.1.41(snzn24ipgymie5dpokskezhnem)
       ml-distance: 4.0.1
       openapi-types: 12.1.3
       p-retry: 4.6.2
@@ -9169,7 +9531,7 @@ snapshots:
     optionalDependencies:
       '@aws-sdk/client-sagemaker-runtime': 3.637.0
       '@aws-sdk/credential-provider-node': 3.637.0(@aws-sdk/client-sso-oidc@3.637.0(@aws-sdk/client-sts@3.637.0))(@aws-sdk/client-sts@3.637.0)
-      '@langchain/community': 0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0(@aws-sdk/client-sso-oidc@3.637.0(@aws-sdk/client-sts@3.637.0))(@aws-sdk/client-sts@3.637.0))(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0)
+      '@langchain/community': 0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0)
       '@pinecone-database/pinecone': 3.0.2
       axios: 1.7.3
       fast-xml-parser: 4.4.1
@@ -9184,7 +9546,7 @@ snapshots:
 
   langchainhub@0.0.11: {}
 
-  langsmith@0.1.41(aaa2sofwc7lrdo3wstu3wiwp64):
+  langsmith@0.1.41(snzn24ipgymie5dpokskezhnem):
     dependencies:
       '@types/uuid': 9.0.8
       commander: 10.0.1
@@ -9193,8 +9555,8 @@ snapshots:
       semver: 7.6.3
       uuid: 9.0.1
     optionalDependencies:
-      '@langchain/core': 0.2.20(3xfnnxzednpykrgwp5gmdpqkqe)
-      langchain: 0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0(@aws-sdk/client-sso-oidc@3.637.0(@aws-sdk/client-sts@3.637.0))(@aws-sdk/client-sts@3.637.0))(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0(@aws-sdk/client-sso-oidc@3.637.0(@aws-sdk/client-sts@3.637.0))(@aws-sdk/client-sts@3.637.0))(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0)
+      '@langchain/core': 0.2.20(langchain@0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(openai@4.54.0(encoding@0.1.13))
+      langchain: 0.2.12(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@langchain/community@0.2.23(@aws-crypto/sha256-js@5.2.0)(@aws-sdk/client-bedrock-runtime@3.642.0)(@aws-sdk/client-sagemaker-runtime@3.637.0)(@aws-sdk/credential-provider-node@3.637.0)(@mozilla/readability@0.5.0)(@pinecone-database/pinecone@3.0.2)(@smithy/util-utf8@2.3.0)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(hnswlib-node@3.0.0)(ignore@5.3.1)(jsdom@24.1.3)(lodash@4.17.21)(mysql2@3.11.0)(openai@4.54.0(encoding@0.1.13))(pg@8.12.0)(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0))(@pinecone-database/pinecone@3.0.2)(axios@1.7.3)(encoding@0.1.13)(fast-xml-parser@4.4.1)(handlebars@4.7.8)(ignore@5.3.1)(jsdom@24.1.3)(openai@4.54.0(encoding@0.1.13))(puppeteer@22.15.0(typescript@5.5.4))(ws@8.18.0)
       openai: 4.54.0(encoding@0.1.13)
 
   lib0@0.2.97:
@@ -9244,6 +9606,10 @@ snapshots:
     optional: true
 
   magic-string@0.30.11:
+    dependencies:
+      '@jridgewell/sourcemap-codec': 1.5.0
+
+  magic-string@0.30.17:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.0
 
@@ -9982,6 +10348,8 @@ snapshots:
 
   source-map@0.6.1: {}
 
+  source-map@0.7.6: {}
+
   source-map@0.8.0-beta.0:
     dependencies:
       whatwg-url: 7.1.0
@@ -10048,6 +10416,8 @@ snapshots:
       duplexer: 0.1.2
       minimist: 1.2.8
       through: 2.3.8
+
+  style-mod@4.1.5: {}
 
   sucrase@3.35.0:
     dependencies:
@@ -10342,6 +10712,14 @@ snapshots:
 
   validate-npm-package-name@5.0.1: {}
 
+  vite-plugin-comlink@5.3.0(comlink@4.4.2)(vite@5.3.5(@types/node@22.1.0)):
+    dependencies:
+      comlink: 4.4.2
+      json5: 2.2.3
+      magic-string: 0.30.17
+      source-map: 0.7.6
+      vite: 5.3.5(@types/node@22.1.0)
+
   vite@5.3.5(@types/node@22.1.0):
     dependencies:
       esbuild: 0.21.5
@@ -10360,6 +10738,8 @@ snapshots:
       '@vue/shared': 3.4.35
     optionalDependencies:
       typescript: 5.5.4
+
+  w3c-keyname@2.2.8: {}
 
   w3c-xmlserializer@5.0.0:
     dependencies:
@@ -10425,8 +10805,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.18.0:
-    optional: true
+  ws@8.18.0: {}
 
   xml-name-validator@5.0.0:
     optional: true
@@ -10438,6 +10817,18 @@ snapshots:
 
   xtend@4.0.2:
     optional: true
+
+  y-codemirror.next@0.3.6(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)(yjs@13.6.18):
+    dependencies:
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
+      lib0: 0.2.97
+      yjs: 13.6.18
+
+  y-protocols@1.0.7(yjs@13.6.18):
+    dependencies:
+      lib0: 0.2.97
+      yjs: 13.6.18
 
   y18n@5.0.8: {}
 

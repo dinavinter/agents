@@ -2,7 +2,17 @@ import {codeiumOtherDocumentsConfig, copilotPlugin, Language, startCompletion} f
 import { keymap } from "@codemirror/view";
 
 
+/** Non-empty key, or null when Codeium must not be mounted. */
+export function copilotApiKey(value: unknown): string | null {
+    if (typeof value !== 'string') return null;
+    const key = value.trim();
+    return key.length > 0 ? key : null;
+}
+
 export function codeiumCopilot() {
+    const apiKey = copilotApiKey(import.meta.env.VITE_COPILOT_API_KEY);
+    if (!apiKey) return [];
+
     return [
         codeiumOtherDocumentsConfig.of({
             override: () => [
@@ -19,7 +29,7 @@ export function codeiumCopilot() {
             ],
         }),
         copilotPlugin({
-            apiKey: import.meta.env.VITE_COPILOT_API_KEY,
+            apiKey,
             shouldComplete(context) {
                 if (context.tokenBefore(["String"])) {
                     return true;

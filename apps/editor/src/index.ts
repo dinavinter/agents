@@ -11,7 +11,7 @@ import {
 import { EditorView, basicSetup } from 'codemirror';
 import * as Comlink from 'comlink';
 import { containerStyles, editorTheme, tooltipStyles } from './styles';
-import {cmCollab} from "./collab"
+import { cmCollab, collabComponent, collabRoom, collabTarget, readYjsRoom, readYjsUrl } from "./collab"
 import * as ts from "typescript";
 import TSWorker from "./worker.ts?worker&inline"
 import {codeiumCopilot, copilotStyle} from "./copilot.ts";
@@ -34,7 +34,10 @@ export const EDITOR_READY_EVENT = "cm:ts:ready";
 
 export class TypeScriptEditor extends HTMLElement {
     editor: EditorView | null = null;
- 
+    private worker: Worker | null = null;
+    private stopCollab: (() => void) | null = null;
+    private connectGeneration = 0;
+
     static get observedAttributes() {
         return ['value' , "url", "room" , "component"];
     }
@@ -44,18 +47,41 @@ export class TypeScriptEditor extends HTMLElement {
         this.attachShadow({ mode: 'open' });
     
     }
-    
-    
-    get  url() {
-        return this.getAttribute('url') || "ws://localhost:1234";
+
+    private collabOptions(initialText = '') {
+        return cmCollab({
+            url: this.getAttribute('url'),
+            room: this.getAttribute('room'),
+            component: this.getAttribute('component'),
+            envUrl: readYjsUrl(),
+            envRoom: readYjsRoom(),
+            initialText,
+        });
     }
     
-    get  room() {
-        return this.getAttribute('room') || "default";
+    get url() {
+        return collabTarget(
+            this.getAttribute('url'),
+            readYjsUrl(),
+            this.getAttribute('room'),
+            readYjsRoom(),
+            this.getAttribute('component'),
+        )?.url ?? null;
     }
     
-    get component(){
-        return this.getAttribute('component') || "codemirror";
+    get room() {
+        return collabRoom(this.getAttribute('room'), readYjsRoom());
+    }
+    
+    get component() {
+        return collabComponent(this.getAttribute('component'));
+    }
+
+    attributeChangedCallback(name: string, previous: string | null, next: string | null) {
+        if (name !== 'value' || previous === next || !this.editor) return;
+        const text = next ?? '';
+        if (text === this.editor.state.doc.toString()) return;
+        this.value = text;
     }
 
     async connectedCallback() {
@@ -76,20 +102,31 @@ export class TypeScriptEditor extends HTMLElement {
         //     name: "ts-worker",
         //     type: 'module',
         // });
+        const generation = ++this.connectGeneration;
         const innerWorker= new TSWorker({
             name:"na"
         })
+        this.worker = innerWorker;
         // const innerWorker= new ComlinkWorker<typeof import("./worker")>(new URL('./worker.ts', import.meta.url), {
         //             type: 'module',
         //         })
         const worker = Comlink.wrap(innerWorker) as any;
         
         await worker.initialize();
+        if (generation !== this.connectGeneration) {
+            innerWorker.terminate();
+            return;
+        }
+
+        const initialText = this.getAttribute('value') ?? '';
+        const collab = this.collabOptions(initialText);
+        this.stopCollab = collab?.destroy ?? null;
         
         // const  worker= new ComlinkWorker<typeof import("./worker")>(new URL('./worker.ts', import.meta.url), {
         //         type: 'module',
         //     })
         this.editor = new EditorView({
+            doc: initialText,
             extensions: [
                 basicSetup,
                 editorTheme,
@@ -129,12 +166,8 @@ export class TypeScriptEditor extends HTMLElement {
                 }),
                 tsHoverWorker(),
                 tsGotoWorker(),
-                cmCollab({
-                    url: this.url,
-                    room: this.room,
-                    component: this.component
-                }),
-                codeiumCopilot()
+                ...(collab ? [collab.extension] : []),
+                ...codeiumCopilot(),
             ],
             parent: editorContainer,
         });
@@ -148,7 +181,13 @@ export class TypeScriptEditor extends HTMLElement {
     }
 
     disconnectedCallback() {
+        this.connectGeneration += 1;
+        this.stopCollab?.();
+        this.stopCollab = null;
         this.editor?.destroy();
+        this.editor = null;
+        this.worker?.terminate();
+        this.worker = null;
     }
 
     get value() {

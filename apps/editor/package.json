@@ -10,11 +10,11 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run build:vite",
-    "build:pkgroll": "npx pkgroll -y --clear-dist --dist ./dist  --treeshake --shims   --target=node22.8.0   ",
     "build:vite": "tsc && vite build ",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@cxai/ata": "^0.0.0",
     "@valtown/codemirror-codeium": "^1.1.1",
     "typescript": "^5.2.2",
     "yjs": "^13.6.10"
@@ -25,7 +25,6 @@
     "@codemirror/lint": "^6",
     "@codemirror/state": "^6.5.0",
     "@codemirror/view": "^6",
-    "@cxai/ata": "^0.0.0",
     "@hocuspocus/provider": "^2.9.0",
     "@typescript/vfs": "^1.5.0",
     "@valtown/codemirror-ts": "3.0.0-9",
