@@ -40,15 +40,10 @@ Hocuspocus (`@hocuspocus/provider`, `y-codemirror.next`) is optional. The provid
 
 The demo `index.html` writes `url="%YJS_URL%"` and `room="%YJS_ROOM%"`. Vite replaces those from the environment (`envPrefix` includes `YJS_`). When the variables are unset, the placeholders stay in the page, the editor still renders, and those placeholders are not used as a WebSocket URL.
 
-## Codeium
-
-Ghost text comes from `@valtown/codemirror-codeium`. The plugin is mounted only when `VITE_COPILOT_API_KEY` is a non-empty string. Cmd-K calls `startCompletion`. A missing or empty key does not send `Authorization: Basic`.
-
 ## Environment
 
 Copy `.env.example` to `.env` (gitignored at the repo root):
 
-- `VITE_COPILOT_API_KEY`
 - `YJS_URL`
 - `YJS_ROOM`
 

@@ -14,7 +14,6 @@ import { containerStyles, editorTheme, tooltipStyles } from './styles';
 import { cmCollab, collabComponent, collabRoom, collabTarget, readYjsRoom, readYjsUrl } from "./collab"
 import * as ts from "typescript";
 import TSWorker from "./worker.ts?worker&inline"
-import {codeiumCopilot, copilotStyle} from "./copilot.ts";
 // import {classHighlighter} from '@lezer/highlight';
 // import {syntaxHighlighting} from '@codemirror/language';
 // import {tsxLanguage} from '@codemirror/lang-javascript';
@@ -87,7 +86,7 @@ export class TypeScriptEditor extends HTMLElement {
     async connectedCallback() {
         // Add styles
         const style = document.createElement('style');
-        style.textContent = containerStyles + tooltipStyles +copilotStyle;
+        style.textContent = containerStyles + tooltipStyles;
         this.shadowRoot?.appendChild(style);
 
         // Create editor container
@@ -167,7 +166,6 @@ export class TypeScriptEditor extends HTMLElement {
                 tsHoverWorker(),
                 tsGotoWorker(),
                 ...(collab ? [collab.extension] : []),
-                ...codeiumCopilot(),
             ],
             parent: editorContainer,
         });
