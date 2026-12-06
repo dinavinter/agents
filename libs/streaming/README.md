@@ -71,7 +71,9 @@ const sseStream = sseReadableStream(asyncIterator);
 # Install dependencies
 pnpm install
 
-# Build the library
+# Build the library. dist/ is gitignored and is produced by this command;
+# do not commit generated files. Consumers of a published package get dist/
+# from prepublishOnly. In this repo, run the build before using the exports.
 pnpm run build
 
 # Run tests

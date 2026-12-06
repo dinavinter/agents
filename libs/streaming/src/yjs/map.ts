@@ -28,10 +28,12 @@ export async function * yMapIterate<TItem, TMap extends Y.Map<TItem> = Y.Map<TIt
     }
     const next = () => new Promise<MapChange<TItem>[]>((resolve) => { 
         function onUpdate(event: Y.YMapEvent<TItem>) {
-            resolve(Array.from(event.keys.entries()).map(([key, value]) => [key, {
-                ...value,
+            resolve(Array.from(event.keys.entries()).map(([key, value]): MapChange<TItem> => [key, {
+                oldValue: value.oldValue,
+                newValue: (value.action === "delete" ? value.oldValue : map.get(key)) as TItem,
+                action: value.action,
                 origin: event.transaction?.origin,
-            }])); 
+            }]));
             map.unobserve(onUpdate);
         }
 

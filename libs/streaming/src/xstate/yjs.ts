@@ -1,34 +1,38 @@
-/* Open in Val Town: https://www.val.town/v/dinavinter/yjs_actor */
-import { createActor } from "https://esm.sh/xstate@5.19.2?target=esnext";
-import type {
-    AnyActorLogic,
-    AnyStateMachine,
-    CallbackActorLogic,
-    EventObject,
-    InspectionEvent,
-    Observer,
-    Snapshot,
+import {
+    createActor,
+    type AnyActorLogic,
+    type EventObject,
 } from "xstate";
 import * as Y from "yjs";
-import hydrate from "https://esm.town/v/dinavinter/hydrate";
+import hydrate from "./yjs.hydrate.js";
+
+function logicId(logic: AnyActorLogic): string {
+    const id = (logic as { id?: unknown }).id;
+    return typeof id === "string" && id.length > 0 ? id : "actor";
+}
 
 const map = new Map<string, ReturnType<typeof createActorFromYjs>>();
 
 export function yjsActor(logic: AnyActorLogic, doc?: Y.Doc | string, input?: any) {
-    if (typeof doc === "string" || !doc) {
-        doc = new Y.Doc({ guid: doc || `@actor.${logic.id}`, meta: { collection: `@actor.${logic.id}` } });
-    }
+    const id = logicId(logic);
+    const ydoc: Y.Doc =
+        typeof doc === "string" || !doc
+            ? new Y.Doc({
+                guid: doc || `@actor.${id}`,
+                meta: { collection: `@actor.${id}` },
+            })
+            : doc;
 
     async function start() {
-        if (!map.has(doc.guid)) {
-            if (doc.shouldLoad) {
+        if (!map.has(ydoc.guid)) {
+            if (ydoc.shouldLoad) {
                 // user.whenLoaded with timeout of 1s
-                await Promise.race([doc.whenLoaded, new Promise((resolve) => setTimeout(resolve, 1000))]);
+                await Promise.race([ydoc.whenLoaded, new Promise((resolve) => setTimeout(resolve, 1000))]);
             }
-            map.set(doc.guid, createActorFromYjs(logic, doc, input));
+            map.set(ydoc.guid, createActorFromYjs(logic, ydoc, input));
         }
 
-        return map.get(doc.guid)!;
+        return map.get(ydoc.guid)!;
     }
 
     async function send(event: EventObject) {
@@ -39,7 +43,7 @@ export function yjsActor(logic: AnyActorLogic, doc?: Y.Doc | string, input?: any
     return {
         send,
         start,
-        doc,
+        doc: ydoc,
     };
 }
 

@@ -57,12 +57,13 @@ export async function * toFragmentAsync(events:AsyncIterable<VNodeAny[]>) {
 
 export async function * iterateYFragment(fragment:Y.XmlFragment) {
    const pushable =new Y.Array<Y.XmlElement>();
-    fragment.observeDeep((event, tr) => {
-        const changes =  tr.changedParentTypes
-         for (const {action, target} of event.keys) {
-              if (action == "add") {
-                pushable.push([target]);
-              }
-         }
+    fragment.observeDeep((events) => {
+        for (const event of events) {
+            for (const [, change] of event.keys) {
+                if (change.action == "add" && event.target instanceof Y.XmlElement) {
+                    pushable.push([event.target]);
+                }
+            }
+        }
     });
 }

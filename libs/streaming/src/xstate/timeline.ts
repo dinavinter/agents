@@ -1,5 +1,5 @@
 import {AnyActorLogic} from "xstate";
-import { serviceHub } from "./hub.ts";
+import { serviceHub } from "./hub.js";
 
 export function withMarks<T extends AnyActorLogic>(actorLogic: T, hub: serviceHub) {
     if (actorLogic == undefined) {

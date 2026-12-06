@@ -45,7 +45,7 @@
     "openai": "^4.20.1",
     "parse5": "^7.1.2",
     "pinecone-client": "^2.0.0",
-    "sap-ai-token": "REDACTED",
+    "sap-ai-token": "workspace:*",
     "xstate": "^5.16.0",
     "yjs": "^13.6.18"
   },

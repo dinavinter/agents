@@ -2,11 +2,11 @@ import {
     AnyStateMachine,
     createActor,
     EventObject,
-    initialTransition,
+    getInitialSnapshot,
+    getNextSnapshot,
     InspectionEvent,
     Observer,
     Snapshot,
-    transition
 } from "xstate";
 import  * as Y from "yjs";
 import {fromEventAsyncGenerator} from "@/xstate/generator";
@@ -21,9 +21,9 @@ function hydrate(doc: Y.Doc) {
         },
 
         restoreFromEvents(machine: AnyStateMachine) {
-            let [nextState, actions] = initialTransition(machine);
+            let nextState = getInitialSnapshot(machine, undefined);
             for (const event of doc.getArray<EventObject>("@events").toArray()) {
-                [nextState, actions] = transition(machine, nextState, event);
+                nextState = getNextSnapshot(machine, nextState, event);
             }
             return nextState;
         },
@@ -36,7 +36,7 @@ function hydrate(doc: Y.Doc) {
                     let i = 0;
                     for await (const e of input) {
                         yield {
-                            id: i++,
+                            id: String(i++),
                             timestamp: Date.now(),
                             ...e,
                         };
@@ -57,9 +57,11 @@ function hydrate(doc: Y.Doc) {
             next: (inspectionEvent: InspectionEvent) => {
                 if (inspectionEvent.type === "@xstate.snapshot") {
                     const snapshot = inspectionEvent.snapshot;
-                    doc.transact(() => {
-                        doc.getMap("@sessions").set(inspectionEvent.actorRef.sessionId, snapshot.value);
-                    });
+                    if ("value" in snapshot) {
+                        doc.transact(() => {
+                            doc.getMap("@sessions").set(inspectionEvent.actorRef.sessionId, snapshot.value);
+                        });
+                    }
                 }
                 if (inspectionEvent.type === "@xstate.event") {
                     const event = inspectionEvent.event;
