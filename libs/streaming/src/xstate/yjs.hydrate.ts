@@ -100,4 +100,5 @@ function hydrate(doc: Y.Doc) {
     };
 }
 
-export default hydrate
+export default hydrate;
+export { hydrate };

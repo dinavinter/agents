@@ -19,9 +19,7 @@ npm install @cxai/stream
 
 ## Prerequisites
 - Node.js 22.8.0+
-- Optional Peer Dependencies:
-  - `yjs`
-  - `openai`
+- Optional peer dependency: `openai` (not used by the exported entry points)
 
 ## Core Modules
 
@@ -76,16 +74,16 @@ pnpm install
 # from prepublishOnly. In this repo, run the build before using the exports.
 pnpm run build
 
-# Typecheck (the test script runs the same check)
+# Typecheck and run the node:test suite
 pnpm test
 ```
 
-`sap-ai-token` is a workspace dependency. Its package exports `./dist/index.js`, and that `dist/` is generated. Build it with `pnpm --filter sap-ai-token run build` before typechecking this package.
+`pnpm test` and `pnpm run build` build the workspace `sap-ai-token` package when its `dist/` is missing. That package exports `./dist/index.js`, and the output is gitignored.
 
 ## Runtime environment
 `openai()` reads `SAP_AI_API_URL`, `SAP_AI_DEPLOYMENT_ID`, `SAP_AI_EMBEDDINGS_DEPLOYMENT_ID`, and `SAP_AI_EMBEDDINGS_MODEL_NAME`. The linked token service reads `SAP_CLIENT_ID`, `SAP_CLIENT_SECRET`, `SAP_TOKEN_URL`, and `OPENAI_API_VERSION`. `withAi` calls Azure `gpt-4o` through `@ai-sdk/azure`, which needs Azure credentials when those actors run. None of these variables are set by the package scripts.
 
-`yjs` and `openai` stay optional peers so the package still installs without them. The built entry imports `yjs`, so loading the Yjs re-exports needs `yjs` installed.
+`yjs` is a dependency because the package entry and `./yjs` export import it. `openai` stays an optional peer: the only file that imports it is `src/ai/assistant.ts`, which is not exported.
 
 ## Technologies
 - TypeScript
@@ -106,5 +104,4 @@ pnpm test
 ISC License
 
 ## Peer Dependencies
-- `yjs`: Collaborative editing support (optional)
-- `openai`: AI model streaming (optional)
+- `openai`: optional. Not imported by the exported entry points.

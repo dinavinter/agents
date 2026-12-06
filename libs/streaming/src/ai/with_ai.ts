@@ -1,10 +1,7 @@
 import { azure } from "@ai-sdk/azure";
-import {    
-    fromAIElementStream,
-    fromAIEventCallback,
-    fromAIEventStream,
-    pipeToAI,
-} from "./";
+import { fromAIEventCallback } from "./callback";
+import { fromAIElementStream, fromAIEventStream } from "./observable";
+import { pipeToAI } from "./pipe";
 import { type AnyStateMachine } from "xstate";
 import {asyncBatchEvents, asyncEventGenerator} from "@/xstate";
  
@@ -24,7 +21,7 @@ type StateMachineWithAI<T extends AnyStateMachine = AnyStateMachine> = T & {
 };
 
 
-export default function <T extends AnyStateMachine>(machine: T) {
+export default function withAi<T extends AnyStateMachine>(machine: T) {
     return machine.provide({
         actors: {
             stream: asyncEventGenerator,
@@ -48,4 +45,6 @@ export default function <T extends AnyStateMachine>(machine: T) {
         },
     }) as StateMachineWithAI<T>;
 }
+
+export { withAi };
 

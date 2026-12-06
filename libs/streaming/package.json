@@ -4,9 +4,11 @@
   "description": "",
   "scripts": {
     "build": "pnpm run build:pkgroll",
+    "prebuild": "node scripts/ensure-sap-ai-token.mjs",
     "build:pkgroll": "pkgroll --clear-dist --dist ./dist --treeshake --shims --target=node22.13.1",
     "build:tsup": "tsup src/index.ts --format cjs,esm --dts",
-    "test": "tsc --noEmit -p tsconfig.json",
+    "pretest": "node scripts/ensure-sap-ai-token.mjs",
+    "test": "tsc --noEmit -p tsconfig.json && node --import ./scripts/register-test-loader.mjs --test --test-reporter=spec test/*.test.mts",
     "prepublishOnly": "pnpm run build",
     "publish": "npm publish --access public"
   },
@@ -26,16 +28,14 @@
     "atomico": "^1.79.2",
     "it-pushable": "^3.2.3",
     "sap-ai-token": "workspace:*",
-    "xstate": "^5.16.0"
+    "xstate": "^5.16.0",
+    "yjs": "^13.6.26",
+    "zod": "^3.25.28"
   },
   "peerDependencies": {
-    "yjs": "^13.6.26",
     "openai": "^4.76.3"
   },
   "peerDependenciesMeta": {
-    "yjs": {
-      "optional": true
-    },
     "openai": {
       "optional": true
     }
