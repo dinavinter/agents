@@ -76,9 +76,16 @@ pnpm install
 # from prepublishOnly. In this repo, run the build before using the exports.
 pnpm run build
 
-# Run tests
+# Typecheck (the test script runs the same check)
 pnpm test
 ```
+
+`sap-ai-token` is a workspace dependency. Its package exports `./dist/index.js`, and that `dist/` is generated. Build it with `pnpm --filter sap-ai-token run build` before typechecking this package.
+
+## Runtime environment
+`openai()` reads `SAP_AI_API_URL`, `SAP_AI_DEPLOYMENT_ID`, `SAP_AI_EMBEDDINGS_DEPLOYMENT_ID`, and `SAP_AI_EMBEDDINGS_MODEL_NAME`. The linked token service reads `SAP_CLIENT_ID`, `SAP_CLIENT_SECRET`, `SAP_TOKEN_URL`, and `OPENAI_API_VERSION`. `withAi` calls Azure `gpt-4o` through `@ai-sdk/azure`, which needs Azure credentials when those actors run. None of these variables are set by the package scripts.
+
+`yjs` and `openai` stay optional peers so the package still installs without them. The built entry imports `yjs`, so loading the Yjs re-exports needs `yjs` installed.
 
 ## Technologies
 - TypeScript
